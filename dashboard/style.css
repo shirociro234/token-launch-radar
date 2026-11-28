@@ -1,0 +1,11 @@
+body { font-family: system-ui, sans-serif; margin: 24px; color: #14202e; background: #f7f9fb; }
+h1 { margin: 0 0 4px; }
+.note { color: #5a6978; max-width: 70ch; }
+.controls { display: flex; gap: 16px; flex-wrap: wrap; margin: 16px 0; }
+main { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; align-items: start; }
+table { border-collapse: collapse; background: #fff; width: 100%; }
+td, th { padding: 7px 10px; border-bottom: 1px solid #dde5ec; text-align: left; }
+tr[data-slug] { cursor: pointer; }
+tr[data-slug]:hover { background: #eef4fa; }
+#detail { background: #fff; border: 1px solid #dde5ec; padding: 16px; border-radius: 8px; }
+#chart { background: #fff; border: 1px solid #dde5ec; padding: 12px 16px; border-radius: 8px; }

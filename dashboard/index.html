@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Token Launch Radar</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>Token Launch Radar</h1>
+<p>Takeaway: the largest pre-token protocols by implied value lead the board; implied value is this entry's estimate from TVL, 7-day change, and time tracked, not a price forecast.</p>
+<p class="note">Method: protocols recording no token in the snapshot, excluding wrapped, staked, bridged, and exchange products. Recording no token is not proof that none exists. Values in USD.</p>
+</header>
+<section id="chart" aria-label="Top 10 by implied value"></section>
+<section class="controls">
+<label>Chain <select id="chain"><option value="">All chains</option></select></label>
+<label>Category <select id="cat"><option value="">All categories</option></select></label>
+<label>Sort <select id="sort"><option value="rank">Rank</option><option value="tvl">TVL</option><option value="change">7d change</option></select></label>
+</section>
+<main>
+<table>
+<thead><tr><th>Rank</th><th>Protocol</th><th>Category</th><th>Chains</th><th>TVL</th><th>7d</th><th>Implied value</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<aside id="detail"><h2>Detail</h2><p>Select a protocol row.</p></aside>
+</main>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
