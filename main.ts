@@ -21,9 +21,10 @@ type Snapshot = { as_of: string; floor_usd: number; protocols: Protocol[]; watch
 type Row = { slug: string; name: string; rank: number; implied_value_usd: number; farm_steps: string[] };
 
 const OUT = process.env.MAKEFUN_OUTPUT_DIR || "/output";
-const inputArg = process.argv.includes("--input")
-  ? process.argv[process.argv.indexOf("--input") + 1]
-  : "/input/snapshot.json";
+const inputFlag = process.argv.indexOf("--input");
+const inputArg = inputFlag >= 0 && process.argv[inputFlag + 1]
+  ? process.argv[inputFlag + 1]
+  : join(process.env.MAKEFUN_INPUT_DIR || "/input", "snapshot.json");
 
 function clamp(value: number, minimum: number, maximum: number): number {
   return Math.max(minimum, Math.min(maximum, value));
