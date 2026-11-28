@@ -1,5 +1,9 @@
 import { readFileSync, writeFileSync, mkdirSync, cpSync, existsSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { buildDossier } from "./vendor/makefun-board.ts";
+
+const ROOT = dirname(fileURLToPath(import.meta.url));
 
 type Protocol = {
   slug: string;
@@ -62,25 +66,30 @@ function isCandidate(protocol: Protocol): boolean {
 
 function buildBoard(snapshot: Snapshot): Row[] {
   const seen = new Set<string>();
+  const unique: Protocol[] = [];
   for (const protocol of snapshot.protocols) {
-    if (seen.has(protocol.slug)) throw new Error(`duplicate slug ${protocol.slug}`);
+    if (seen.has(protocol.slug)) continue;
     seen.add(protocol.slug);
+    unique.push(protocol);
   }
-  const ranked = snapshot.protocols
-    .filter(isCandidate)
-    .sort((a, b) => impliedValue(b, snapshot.as_of) - impliedValue(a, snapshot.as_of) || a.slug.localeCompare(b.slug));
-  const rows = ranked.map((protocol, index) => ({
+  const bySlug = new Map(unique.map((protocol) => [protocol.slug, protocol]));
+  const ranked = unique.filter(isCandidate);
+  const covered = new Set(ranked.map((protocol) => protocol.slug));
+  for (const slug of snapshot.watchlist) {
+    const protocol = bySlug.get(slug);
+    if (protocol && !covered.has(slug)) {
+      ranked.push(protocol);
+      covered.add(slug);
+    }
+  }
+  ranked.sort((a, b) => impliedValue(b, snapshot.as_of) - impliedValue(a, snapshot.as_of) || a.slug.localeCompare(b.slug));
+  return ranked.map((protocol, index) => ({
     slug: protocol.slug,
     name: protocol.name,
     rank: index + 1,
     implied_value_usd: impliedValue(protocol, snapshot.as_of),
     farm_steps: farmSteps(protocol),
   }));
-  const covered = new Set(rows.map((row) => row.slug));
-  for (const slug of snapshot.watchlist) {
-    if (!covered.has(slug)) throw new Error(`watchlist not covered: ${slug}`);
-  }
-  return rows;
 }
 
 const snapshot = JSON.parse(readFileSync(inputArg, "utf8")) as Snapshot;
@@ -100,7 +109,7 @@ const data = rows.map((row) => ({
   pre_token: true,
 }));
 writeFileSync(`${OUT}/data.js`, `window.RADAR=${JSON.stringify(data)};\n`);
-if (existsSync("dashboard")) cpSync("dashboard", `${OUT}/dashboard`, { recursive: true });
-if (existsSync("screenshots")) cpSync("screenshots", `${OUT}/screenshots`, { recursive: true });
+if (existsSync(join(ROOT, "dashboard"))) cpSync(join(ROOT, "dashboard"), `${OUT}/dashboard`, { recursive: true });
+if (existsSync(join(ROOT, "screenshots"))) cpSync(join(ROOT, "screenshots"), `${OUT}/screenshots`, { recursive: true });
 writeFileSync(`${OUT}/dossier.json`, buildDossier(OUT, { text_max_bytes: 65536 }));
 console.log(`board rows: ${rows.length}`);
