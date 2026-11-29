@@ -8,22 +8,29 @@
 <body>
 <header>
 <h1>Token Launch Radar</h1>
-<p>Takeaway: the largest pre-token protocols by implied value lead the board; implied value is this entry's estimate from TVL, 7-day change, and time tracked, not a price forecast.</p>
-<p class="note">Method: protocols recording no token in the snapshot, excluding wrapped, staked, bridged, and exchange products. Recording no token is not proof that none exists. Values in USD.</p>
+<p class="takeaway">Pre-token protocols ranked by implied value: what a token could be worth if the record stayed as it is, and how to farm each one meanwhile.</p>
+<div id="stats" class="stats"></div>
 </header>
+<section class="method">
+<h2>How the ranking works</h2>
+<p>Implied value = TVL × growth factor × longevity factor × 1.2. The growth factor damps the snapshot's 7-day TVL change (clamped to −50%…+100%, divided by 250). The longevity factor rises with the years DefiLlama has tracked the protocol while it records no token. Protocols whose token already trades are excluded, as are wrapped, staked, bridged, and exchange products. Recording no token is not proof that none exists, and implied value is this entry's estimate, not a price forecast.</p>
+</section>
 <section id="chart" aria-label="Top 10 by implied value"></section>
 <section class="controls">
+<label>Search <input id="q" type="search" placeholder="Protocol name"></label>
 <label>Chain <select id="chain"><option value="">All chains</option></select></label>
 <label>Category <select id="cat"><option value="">All categories</option></select></label>
-<label>Sort <select id="sort"><option value="rank">Rank</option><option value="tvl">TVL</option><option value="change">7d change</option></select></label>
+<label>Sort <select id="sort"><option value="rank">Rank</option><option value="value">Implied value</option><option value="tvl">TVL</option><option value="change">7d change</option><option value="age">Years tracked</option></select></label>
 </section>
+<p id="count" class="count"></p>
 <main>
 <table>
-<thead><tr><th>Rank</th><th>Protocol</th><th>Category</th><th>Chains</th><th>TVL</th><th>7d</th><th>Implied value</th></tr></thead>
+<thead><tr><th>Rank</th><th>Protocol</th><th>Category</th><th>Chains</th><th>TVL</th><th>7d</th><th>Years</th><th>Implied value</th></tr></thead>
 <tbody id="rows"></tbody>
 </table>
 <aside id="detail"><h2>Detail</h2><p>Select a protocol row.</p></aside>
 </main>
+<footer><p>Snapshot data: DefiLlama figures sealed by make.fun. Farm-plan costs are planning budgets, not promises; verify contracts and terms before depositing.</p></footer>
 <script src="../data.js"></script>
 <script src="app.js"></script>
 </body>
